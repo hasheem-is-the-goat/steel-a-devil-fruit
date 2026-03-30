@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLIPTRIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-grid"></div>
+
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">FLIP<span>TRIS</span></div>
+      <div class="tagline">Stack · Flip · Survive</div>
+    </header>
+
+    <!-- Main layout -->
+    <main>
+      <!-- Left panel -->
+      <aside id="panel-left">
+        <div class="stat-box">
+          <div class="stat-label">SCORE</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">LEVEL</div>
+          <div class="stat-value" id="level">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">LINES</div>
+          <div class="stat-value" id="lines">0</div>
+        </div>
+
+        <div class="controls-info">
+          <div class="ctrl-title">CONTROLS</div>
+          <div class="ctrl-row"><kbd>←→</kbd> Move</div>
+          <div class="ctrl-row"><kbd>↑</kbd><kbd>X</kbd> Rotate CW</div>
+          <div class="ctrl-row"><kbd>Z</kbd> Rotate CCW</div>
+          <div class="ctrl-row"><kbd>A</kbd> Rotate 180°</div>
+          <div class="ctrl-row"><kbd>↓</kbd> Soft Drop</div>
+          <div class="ctrl-row"><kbd>Space</kbd> Hard Drop</div>
+          <div class="ctrl-row"><kbd>F</kbd> Flip Block</div>
+          <div class="ctrl-row"><kbd>C</kbd> Hold</div>
+          <div class="ctrl-row"><kbd>P</kbd> Pause</div>
+        </div>
+      </aside>
+
+      <!-- Game board -->
+      <div id="game-container">
+        <canvas id="game-canvas" width="300" height="600"></canvas>
+        <div id="overlay" class="hidden">
+          <div id="overlay-content">
+            <div id="overlay-title">FLIPTRIS</div>
+            <div id="overlay-sub">Press ENTER or tap START to play</div>
+            <button id="start-btn">START GAME</button>
+          </div>
+        </div>
+        <div id="pause-overlay" class="hidden">
+          <div class="pause-text">PAUSED</div>
+          <button id="resume-btn">RESUME</button>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <aside id="panel-right">
+        <div class="stat-box">
+          <div class="stat-label">NEXT</div>
+          <canvas id="next-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">HELD</div>
+          <canvas id="held-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="stat-box flip-info">
+          <div class="stat-label">FLIPS</div>
+          <div class="stat-value" id="flips">3</div>
+          <div class="flip-note">per piece</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">ROTATION</div>
+          <div class="stat-value" id="rot-state">↑</div>
+          <div class="flip-note">↑/X=CW · Z=CCW · A=180</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">COMBO</div>
+          <div class="stat-value" id="combo">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">HIGH SCORE</div>
+          <div class="stat-value" id="hi-score">0</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Mobile controls -->
+    <div id="mobile-controls">
+      <div class="mobile-row">
+        <button class="mob-btn" id="mob-flip">FLIP</button>
+        <button class="mob-btn" id="mob-up">↑ CW</button>
+        <button class="mob-btn" id="mob-hold">HOLD</button>
+      </div>
+      <div class="mobile-row">
+        <button class="mob-btn" id="mob-ccw">↺ CCW</button>
+        <button class="mob-btn" id="mob-180">180°</button>
+        <button class="mob-btn" id="mob-left">←</button>
+        <button class="mob-btn" id="mob-right">→</button>
+      </div>
+      <div class="mobile-row">
+        <button class="mob-btn wide" id="mob-drop">HARD DROP</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
